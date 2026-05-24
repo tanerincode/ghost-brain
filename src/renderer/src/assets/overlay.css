@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* ── Root container ── */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+  color: #e8e8e8;
+  user-select: none;
+}
+
+/* ── Pill ── */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 22px 0 12px;
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+/* ── Diamond + eye wrap ── */
+.diamond-wrap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.diamond {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 5px;
+  transform: rotate(45deg);
+}
+
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.15s;
+}
+
+.eye-btn:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Brand name ── */
+.brand {
+  flex: 1;
+  text-align: right;
+  font-family: 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.04em;
+}
+
+/* ── Thinking pulse dot ── */
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ee787;
+  flex-shrink: 0;
+  animation: blink 1.2s ease-in-out infinite;
+  -webkit-app-region: no-drag;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* ── Solution panel ── */
+.solution-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+.solution-header {
+  padding: 12px 16px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+.solution-body {
+  flex: 1;
+  overflow-y: scroll;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.65;
+  word-break: break-word;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* Visible scrollbar */
+.solution-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.solution-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+
+.solution-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+}
+
+/* ── Markdown ── */
+.solution-body p {
+  margin: 0 0 8px;
+}
+
+.solution-body p:last-child {
+  margin-bottom: 0;
+}
+
+.solution-body code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #7ee787;
+}
+
+.solution-body pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 6px 0;
+}
+
+.solution-body pre code {
+  background: none;
+  padding: 0;
+  color: #e8e8e8;
+}
+
+.solution-body ul,
+.solution-body ol {
+  padding-left: 18px;
+  margin: 4px 0;
+}
+
+.solution-body li {
+  margin: 2px 0;
+}
+
+.solution-body strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.hint {
+  color: rgba(255, 255, 255, 0.25);
+  font-style: italic;
+  font-size: 12px;
+}
+
+.sol-error {
+  color: #f87171;
+  font-size: 12px;
+}
