@@ -11,14 +11,17 @@ export function registerIpcHandlers(): void {
   // Renderer sends base64 image → main streams Gemini chunks back
   ipcMain.handle('window:resize', (event, width: number, height: number) => {
     const win = BrowserWindow.fromWebContents(event.sender)
-    if (win) win.setSize(width, height)
+    if (!win) return
+    const [curW] = win.getSize()
+    win.setSize(width === 0 ? curW : width, height)
   })
 
   ipcMain.handle('gemini:ask', async (event, base64Image: string) => {
     const win = BrowserWindow.fromWebContents(event.sender)
     if (!win) return
 
-    win.setSize(380, 526)
+    const [curW, curH] = win.getSize()
+    if (curH < 526) win.setSize(curW, 526)
     win.show()
     win.webContents.send('answer:start')
     try {
