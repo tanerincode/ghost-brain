@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import './assets/overlay.css'
 
-const PILL_W = 380
 const PILL_H = 56
 const SOLUTION_H = 460
 
@@ -13,12 +12,20 @@ async function captureScreen(): Promise<string> {
 function EyeIcon({ open }: { open: boolean }): React.JSX.Element {
   return open ? (
     <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
-      <path d="M7.5 0C4 0 1 5.5 1 5.5s3 5.5 6.5 5.5S14 5.5 14 5.5 11 0 7.5 0z" stroke="currentColor" strokeWidth="1.2" />
+      <path
+        d="M7.5 0C4 0 1 5.5 1 5.5s3 5.5 6.5 5.5S14 5.5 14 5.5 11 0 7.5 0z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
       <circle cx="7.5" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   ) : (
     <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
-      <path d="M7.5 0C4 0 1 5.5 1 5.5s3 5.5 6.5 5.5S14 5.5 14 5.5 11 0 7.5 0z" stroke="currentColor" strokeWidth="1.2" />
+      <path
+        d="M7.5 0C4 0 1 5.5 1 5.5s3 5.5 6.5 5.5S14 5.5 14 5.5 11 0 7.5 0z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
       <circle cx="7.5" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.2" />
       <line x1="1" y1="10" x2="14" y2="1" stroke="currentColor" strokeWidth="1.2" />
     </svg>
@@ -32,12 +39,10 @@ function App(): React.JSX.Element {
   const [showSolution, setShowSolution] = useState(true)
   const answerRef = useRef<HTMLDivElement>(null)
 
-  const hasContent = !!(answer || loading || error)
-
   const toggleSolution = (): void => {
     const next = !showSolution
     setShowSolution(next)
-    window.api.resizeWindow(PILL_W, next ? PILL_H + 10 + SOLUTION_H : PILL_H)
+    window.api.resizeWindow(0, next ? PILL_H + 10 + SOLUTION_H : PILL_H)
   }
 
   useEffect(() => {
@@ -64,7 +69,7 @@ function App(): React.JSX.Element {
       setError('')
       setLoading(false)
       setShowSolution(true)
-      window.api.resizeWindow(PILL_W, PILL_H)
+      window.api.resizeWindow(0, PILL_H)
     }
     const onError = (_: unknown, msg: string): void => setError(msg)
 
