@@ -22,4 +22,14 @@ export function registerHotkeys(overlayWindow: BrowserWindow): void {
   globalShortcut.register('CommandOrControl+Shift+C', () => {
     overlayWindow.webContents.send('answer:clear')
   })
+
+  // Toggle voice listening (meeting mode)
+  globalShortcut.register('CommandOrControl+Shift+V', () => {
+    overlayWindow.webContents.send('voice:toggle')
+  })
+
+  // Force-answer the current/last utterance immediately
+  globalShortcut.register('CommandOrControl+Shift+A', () => {
+    overlayWindow.webContents.send('voice:force')
+  })
 }
