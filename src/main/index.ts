@@ -1,11 +1,31 @@
 import { electronApp, is, optimizer } from '@electron-toolkit/utils'
 import * as dotenv from 'dotenv'
-import { app, BrowserWindow, globalShortcut } from 'electron'
+import { app, BrowserWindow, desktopCapturer, globalShortcut, session } from 'electron'
 import { join } from 'path'
 import { registerHotkeys } from './hotkey'
 import { registerIpcHandlers } from './ipc'
 
 dotenv.config()
+
+// Grant the renderer's getDisplayMedia() request system-audio loopback so we
+// can hear the *other party* in a meeting (their voice comes out of the
+// speakers, not the mic). macOS routes this through a CoreAudio tap on 13+.
+function enableLoopbackAudio(): void {
+  session.defaultSession.setDisplayMediaRequestHandler(
+    (_request, callback) => {
+      desktopCapturer.getSources({ types: ['screen'] }).then((sources) => {
+        // `audio: 'loopback'` captures system output. Types only formally allow
+        // this on Windows, but Electron 39 honors it on macOS too — cast through.
+        callback({
+          video: sources[0],
+          audio: 'loopback'
+        } as Parameters<typeof callback>[0])
+      })
+    },
+    // We supply the source ourselves; no system picker.
+    { useSystemPicker: false }
+  )
+}
 
 function createOverlay(): BrowserWindow {
   const overlay = new BrowserWindow({
@@ -23,7 +43,9 @@ function createOverlay(): BrowserWindow {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      // Keep audio capture/VAD running when the overlay isn't focused.
+      backgroundThrottling: false
     }
   })
 
@@ -51,6 +73,7 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
+  enableLoopbackAudio()
   registerIpcHandlers()
 
   const overlay = createOverlay()
